@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP4 - Matrice d'adjacence Game of Thrones · Université Lyon 1</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <span class="univ-tag">Université Claude Bernard Lyon 1 · Master 2 · 2026–2027</span>
+            <span class="tp-badge">TP4 — Matrices d'adjacence et réseaux</span>
+        </div>
+        <h1>Réseau social — Game of Thrones</h1>
+        <p>Matrice d'adjacence interactive et visualisation des interactions entre personnages (D3.js)</p>
+    </header>
+
+    <main>
+        <!-- Section Contrôles & Légendes -->
+        <section class="dashboard-controls">
+            <div class="control-group">
+                <label for="order-select">Organiser les personnages :</label>
+                <select id="order-select">
+                    <option value="appearances">Ordre d'apparition chronologique</option>
+                    <option value="zones" selected>Regroupement par zones géographiques</option>
+                    <option value="influences">Degré d'influence (Interactions)</option>
+                </select>
+            </div>
+
+            <div class="legend-container">
+                <div class="legend-title">Zones / Communautés :</div>
+                <div class="legend-items" id="zones-legend"></div>
+            </div>
+
+            <div class="legend-container weight-legend">
+                <div class="legend-title">Intensité (poids) :</div>
+                <div class="gradient-bar"></div>
+                <div class="gradient-labels">
+                    <span>Faible (1)</span>
+                    <span>Élevé (96)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bandeau de Statistiques -->
+        <section class="stats-bar">
+            <div class="stat-item"><span class="stat-val" id="stat-nodes">—</span> personnages</div>
+            <div class="stat-item"><span class="stat-val" id="stat-links">—</span> relations</div>
+            <div class="stat-item">Densité : <span class="stat-val" id="stat-density">—</span></div>
+            <div class="stat-item">Max interaction : <span class="stat-val" id="stat-max-weight">—</span> <span class="stat-label">(Bran ↔ Hodor)</span></div>
+            <div class="stat-item">Top influence : <span class="stat-val" id="stat-top-inf">—</span> <span class="stat-label">(Tyrion)</span></div>
+        </section>
+
+        <!-- Visualisation -->
+        <section class="visualization-card">
+            <div id="matrix-container"></div>
+            <div id="tooltip"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Visualisation interactive de données · Master 2 Informatique · UCBL Lyon 1</p>
+    </footer>
+
+    <!-- Fichiers Scripts -->
+    <script src="data/matrixManagement.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
